@@ -5,60 +5,174 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Multiplayer Game</title>
     <style>
+        :root {
+            --bg-main: #0b0b0d;
+            --bg-panel: #15171a;
+            --bg-card: #1b1d20;
+            --border: rgba(255,255,255,0.1);
+            --text: #f5f5f5;
+            --muted: #d4d4d8;
+            --soft: #a1a1aa;
+            --highlight: #e5e7eb;
+            --shadow: 0 18px 40px rgba(0,0,0,0.35);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
         body {
             margin: 0;
             padding: 0;
-            background-color: #222021; /* Gray background color */
-            font-family: Arial, sans-serif; /* Font style */
+            background: radial-gradient(circle at top left, rgba(255,255,255,0.06), transparent 25%),
+                        linear-gradient(180deg, var(--bg-main) 0%, #111315 100%);
+            font-family: "Poppins", Arial, sans-serif;
+            color: var(--text);
+        }
+
+        .page-shell {
+            width: min(1100px, calc(100% - 32px));
+            margin: 0 auto;
+            padding: 40px 0 70px;
+        }
+
+        .page-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--muted);
+            text-decoration: none;
+            padding: 10px 14px;
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            background: rgba(255,255,255,0.02);
+            transition: all 0.2s ease;
+        }
+
+        .back-link:hover {
+            color: var(--text);
+            border-color: rgba(255,255,255,0.2);
+            transform: translateY(-1px);
+        }
+
+        .header-badge {
+            padding: 10px 18px;
+            border-radius: 999px;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid var(--border);
+            color: var(--highlight);
+            font-size: 0.82rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
         }
 
         .content-container {
-            width: 60%; /* Width of the content area */
-            margin: 50px auto; /* Center the content horizontally */
-            background-color: #ffffff; /* White background color */
-            padding: 20px; /* Padding around the content */
-            border-radius: 10px; /* Rounded corners */
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); /* Box shadow for depth */
+            background: linear-gradient(180deg, rgba(21,23,26,0.98), rgba(17,19,21,0.98));
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            box-shadow: var(--shadow);
+            padding: 28px 26px;
+            margin: 26px 0;
         }
 
-        h1, h2 {
-            text-align: center; /* Center align the heading */
+        .hero {
+            text-align: center;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            margin: 0 0 14px;
+            color: var(--soft);
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            font-size: 0.72rem;
+            font-weight: 600;
+        }
+
+        h1 {
+            margin: 0 0 14px;
+            text-align: center;
+            color: var(--text);
+            font-size: clamp(2.3rem, 4vw, 3.4rem);
+            line-height: 1.1;
+        }
+
+        h2 {
+            text-align: left;
+            margin: 0 0 18px;
+            color: var(--text);
+            font-size: clamp(1.45rem, 2vw, 2rem);
+        }
+
+        h3 {
+            margin: 20px 0 10px;
+            color: var(--highlight);
+            font-size: 1.05rem;
         }
 
         p {
-            text-align: justify; /* Justify align the paragraphs */
+            text-align: left;
+            color: var(--muted);
+            line-height: 1.75;
+            margin: 0 0 16px;
         }
 
         ul {
             text-align: left;
             list-style-type: disc;
             padding-left: 20px;
+            color: var(--muted);
+            line-height: 1.8;
+            margin: 0 0 18px;
+        }
+
+        li ul {
+            margin-top: 8px;
+            margin-bottom: 0;
+        }
+
+        code {
+            color: var(--highlight);
+            font-family: "SFMono-Regular", Consolas, monospace;
+            font-size: 0.9rem;
         }
 
         video.center {
             display: block;
-            max-width: 100%; /* Video scales with container */
-            height: auto; /* Maintain aspect ratio */
-            margin-left: auto;
-            margin-right: auto;
+            width: min(100%, 920px);
+            height: auto;
+            margin: 0 auto;
+            border-radius: 18px;
+            border: 1px solid var(--border);
+            background: rgba(0,0,0,0.25);
         }
 
         .code-block {
-            background-color: #333;
-            color: #fff;
-            padding: 15px;
-            border-radius: 5px;
+            background: rgba(10,10,12,0.9);
+            color: #f8fafc;
+            padding: 16px 18px;
+            border-radius: 12px;
             overflow-x: auto;
-            font-family: monospace;
-            font-size: 14px;
+            font-family: "SFMono-Regular", Consolas, monospace;
+            font-size: 0.9rem;
+            line-height: 1.7;
+            border: 1px solid var(--border);
+            margin: 14px 0 18px;
         }
 
-        /* Styling for button */
         .button-container {
             display: flex;
             justify-content: center;
             align-items: center;
-            margin-top: 20px;
+            margin: 18px 0 12px;
         }
 
         .button-container a {
@@ -66,124 +180,134 @@
         }
 
         .button-container button {
-            padding: 12px 24px;
-            background-color: #24292e;
-            color: #fff;
+            padding: 14px 22px;
+            background: linear-gradient(135deg, #f5f5f5, #d4d4d8);
+            color: #111111;
             font-size: 16px;
-            font-weight: bold;
+            font-weight: 700;
             border: none;
-            border-radius: 8px;
+            border-radius: 999px;
             cursor: pointer;
-            transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
-            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 0 16px 28px rgba(255,255,255,0.12);
         }
 
         .button-container button:hover {
-            background-color: #0366d6; /* Changes background color on hover */
-            color: #fff; /* Keeps the text white */
-            transform: translateY(-3px);
-            box-shadow: 0px 8px 15px rgba(0, 0, 0, 0.2);
+            transform: translateY(-2px);
+            box-shadow: 0 18px 30px rgba(255,255,255,0.18);
         }
 
-        .button-container button:active {
-            background-color: #0053ba; /* Darker blue when button is clicked */
-            transform: translateY(0);
-            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+        @media (max-width: 700px) {
+            .page-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .content-container {
+                padding: 20px 18px;
+            }
         }
     </style>
 </head>
 <body>
 
-<!-- Video Section -->
-<div class="content-container">
-    <video class="center" autoplay loop muted playsinline controls>
-        <source src="../assets/multiplayer_game_demo.mov" type="video/quicktime">
-        Your browser does not support the video tag.
-    </video>
-</div>
+<body>
 
-<!-- Button Section -->
-<div class="button-container">
-    <a href="https://github.com/kyle-pish/multiplayer_game" target="_blank">
-        <button>View Full Project</button>
-    </a>
-</div>
+<div class="page-shell">
+    <header class="page-header">
+        <a class="back-link" href="../index.html">← Back to home</a>
+        <div class="header-badge">Game Development</div>
+    </header>
 
-<!-- Text Content Section -->
-<div class="content-container">
-    <!-- Game Description Section -->
-    <h2>Game Description</h2>
-    <p>This multiplayer game supports multiple game lobbies of 4 players each. Collect power-ups, take cover behind walls, and eliminate your opponents to win!</p>
-    <p>Power-ups include:</p>
-    <ul>
-        <li>Speed Boost</li>
-        <li>Health Pack</li>
-        <li>Triple Shot</li>
-        <li>Shield</li>
-    </ul>
+    <main class="content-container">
+        <div class="hero">
+            <p class="eyebrow">Multiplayer Systems</p>
+            <h1>Competitive Arena Game</h1>
+        </div>
 
-    <!-- Sending Data Section -->
-    <h2>Sending Data</h2>
-    <p>The <code>pickle</code> module is used to convert objects into a byte stream that can be transmitted across the network, and then reconstruct the original objects from that byte stream at the receiving end.</p>
-    <ul>
-        <li><code>pickle.dumps()</code> function serializes an object into a byte stream.</li>
-        <li><code>pickle.loads()</code> function deserializes the received byte stream back into the original Python object.</li>
-    </ul>
+        <video class="center" autoplay loop muted playsinline controls>
+            <source src="../assets/multiplayer_game_demo.mov" type="video/quicktime">
+            Your browser does not support the video tag.
+        </video>
 
-    <!-- Custom Protocol Section -->
-    <h2>Custom Protocol</h2>
-    <h3>Client Side Format</h3>
-    <p><code>n.send(msg_type, msg_data)</code></p>
-    <div class="code-block">
-        player_id, p = n.getp() # Get player ID and initial player object from the server<br>
-        n.send('PLAYER_READY', None)<br>
-        n.send('PLAYER_DATA', p)<br>
-        n.send('GET_PLAYERS', None)<br>
-        <br>
-        if power_up_type == 'speed_boost':<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;p.vel = 6  # Double the player's speed<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;n.send('PLAYER_COLLECTED_POWER_UP', power_ups.index(power_up))<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;pygame.time.set_timer(pygame.USEREVENT, 5000)  # Set a timer for 5 seconds<br>
-        elif power_up_type == 'med_pack':<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;p.health = 100<br>
-        elif power_up_type == 'shield':<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;p.has_shield = True
+        <div class="button-container">
+            <a href="https://github.com/kyle-pish/multiplayer_game" target="_blank" rel="noreferrer">
+                <button>View Full Project</button>
+            </a>
+        </div>
+    </main>
+
+    <div class="content-container">
+        <h2>Game Description</h2>
+        <p>This multiplayer game supports multiple game lobbies of 4 players each. Collect power-ups, take cover behind walls, and eliminate your opponents to win!</p>
+        <p>Power-ups include:</p>
+        <ul>
+            <li>Speed Boost</li>
+            <li>Health Pack</li>
+            <li>Triple Shot</li>
+            <li>Shield</li>
+        </ul>
+
+        <h2>Sending Data</h2>
+        <p>The <code>pickle</code> module is used to convert objects into a byte stream that can be transmitted across the network, and then reconstruct the original objects from that byte stream at the receiving end.</p>
+        <ul>
+            <li><code>pickle.dumps()</code> serializes an object into a byte stream.</li>
+            <li><code>pickle.loads()</code> deserializes the received byte stream back into the original Python object.</li>
+        </ul>
+
+        <h2>Custom Protocol</h2>
+        <h3>Client Side Format</h3>
+        <p><code>n.send(msg_type, msg_data)</code></p>
+        <div class="code-block">
+            player_id, p = n.getp() # Get player ID and initial player object from the server<br>
+            n.send('PLAYER_READY', None)<br>
+            n.send('PLAYER_DATA', p)<br>
+            n.send('GET_PLAYERS', None)<br>
+            <br>
+            if power_up_type == 'speed_boost':<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;p.vel = 6  # Double the player's speed<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;n.send('PLAYER_COLLECTED_POWER_UP', power_ups.index(power_up))<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;pygame.time.set_timer(pygame.USEREVENT, 5000)  # Set a timer for 5 seconds<br>
+            elif power_up_type == 'med_pack':<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;p.health = 100<br>
+            elif power_up_type == 'shield':<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;p.has_shield = True
+        </div>
+
+        <h3>Server Side</h3>
+        <div class="code-block">
+            data = pickle.loads(conn.recv(2048))<br>
+            msgtype, msg_data = data<br>
+            <br>
+            if msgtype == 'PLAYER_DATA':<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;players[game_id][player_id] = msg_data<br>
+            elif msgtype == 'PLAYER_READY':<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;reply = True<br>
+            elif msgtype == 'GET_PLAYERS':<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;reply = players[game_id]<br>
+            elif msgtype == 'PLAYER_COLLECTED_POWER_UP':<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;reply = check_win_condition(msg_data)
+        </div>
+
+        <h2>Multiple Game Lobbies</h2>
+        <ul>
+            <li>Created a dictionary in the server containing multiple game lobby instances.</li>
+            <li>When a client connects to the server, they are added to a lobby and assigned a player ID in that lobby.</li>
+        </ul>
+
+        <h2>What Did I Learn?</h2>
+        <ul>
+            <li>Python libraries (Pickle and PyGame)</li>
+            <li>Importance of TCP vs UDP in game development</li>
+            <li>Addressing common networking issues in video games
+                <ul>
+                    <li>Player disconnect</li>
+                    <li>Packet loss</li>
+                    <li>Network congestion</li>
+                </ul>
+            </li>
+        </ul>
     </div>
-    <h3>Server Side</h3>
-    <div class="code-block">
-        data = pickle.loads(conn.recv(2048))<br>
-        msgtype, msg_data = data<br>
-        <br>
-        if msgtype == 'PLAYER_DATA':<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;players[game_id][player_id] = msg_data<br>
-        elif msgtype == 'PLAYER_READY':<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;reply = True<br>
-        elif msgtype == 'GET_PLAYERS':<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;reply = players[game_id]<br>
-        elif msgtype == 'PLAYER_COLLECTED_POWER_UP':<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;reply = check_win_condition(msg_data)
-    </div>
-
-    <!-- Multiple Game Lobbies Section -->
-    <h2>Multiple Game Lobbies</h2>
-    <ul>
-        <li>Created a dictionary in the server containing multiple game lobby instances.</li>
-        <li>When a client connects to the server, they are added to a lobby and assigned a player ID in that lobby.</li>
-    </ul>
-
-    <!-- Lessons Learned Section -->
-    <h2>What Did I Learn?</h2>
-    <ul>
-        <li>Python libraries (Pickle and PyGame)</li>
-        <li>Importance of TCP vs UDP in game development</li>
-        <li>Addressing common networking issues in video games
-            <ul>
-                <li>Player disconnect</li>
-                <li>Packet loss</li>
-                <li>Network congestion</li>
-            </ul>
-        </li>
-    </ul>
 </div>
 
 </body>

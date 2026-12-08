@@ -1,52 +1,307 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Social Network</title>
-<style>
-    body {
-        margin: 0;
-        padding: 0;
-        background-color: #222021; /* Gray background color */
-        font-family: Arial, sans-serif; /* Font style */
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quad Social Media</title>
+    <style>
+        :root {
+            --bg-main: #0b0b0d;
+            --bg-panel: #15171a;
+            --bg-card: #1b1d20;
+            --border: rgba(255,255,255,0.1);
+            --text: #f5f5f5;
+            --muted: #d4d4d8;
+            --soft: #a1a1aa;
+            --highlight: #e5e7eb;
+            --shadow: 0 18px 40px rgba(0,0,0,0.35);
+        }
 
-    .content-container {
-        width: 60%; /* Width of the content area */
-        margin: 50px auto; /* Center the content horizontally */
-        background-color: #ffffff; /* White background color */
-        padding: 20px; /* Padding around the content */
-        border-radius: 10px; /* Rounded corners */
-        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); /* Box shadow for depth */
-    }
+        * {
+            box-sizing: border-box;
+        }
 
-    h1 {
-        text-align: center; /* Center align the heading */
-        
-    }
-    
-    h2 {
-        text-align: justify;
-    }
+        body {
+            margin: 0;
+            padding: 0;
+            background: radial-gradient(circle at top left, rgba(255,255,255,0.06), transparent 25%),
+                        linear-gradient(180deg, var(--bg-main) 0%, #111315 100%);
+            font-family: "Poppins", Arial, sans-serif;
+            color: var(--text);
+        }
 
-    p {
-        text-align: justify; /* Justify align the paragraphs */
-    }
-</style>
+        .page-shell {
+            width: min(1100px, calc(100% - 32px));
+            margin: 0 auto;
+            padding: 40px 0 70px;
+        }
+
+        .page-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--muted);
+            text-decoration: none;
+            padding: 10px 14px;
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            background: rgba(255,255,255,0.02);
+            transition: all 0.2s ease;
+        }
+
+        .back-link:hover {
+            color: var(--text);
+            border-color: rgba(255,255,255,0.2);
+            transform: translateY(-1px);
+        }
+
+        .header-badge {
+            padding: 10px 18px;
+            border-radius: 999px;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid var(--border);
+            color: var(--highlight);
+            font-size: 0.82rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .content-container {
+            background: linear-gradient(180deg, rgba(21,23,26,0.98), rgba(17,19,21,0.98));
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            box-shadow: var(--shadow);
+            padding: 28px 26px;
+            margin: 26px 0;
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 28px;
+            align-items: center;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            margin: 0 0 14px;
+            color: var(--soft);
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            font-size: 0.72rem;
+            font-weight: 600;
+        }
+
+        h1 {
+            margin: 0 0 14px;
+            color: var(--text);
+            font-size: clamp(2.3rem, 4vw, 3.5rem);
+            line-height: 1.08;
+        }
+
+        .hero-copy p {
+            margin: 0 0 18px;
+            color: var(--muted);
+            line-height: 1.8;
+            font-size: 1.02rem;
+        }
+
+        .meta-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 18px;
+        }
+
+        .meta-pill {
+            padding: 10px 14px;
+            border-radius: 999px;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid var(--border);
+            color: var(--highlight);
+            font-size: 0.8rem;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+
+        .hero-visual {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 18px;
+        }
+
+        .hero-visual img {
+            width: 100%;
+            display: block;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+        }
+
+        h2 {
+            margin: 0 0 18px;
+            color: var(--text);
+            font-size: clamp(1.5rem, 2vw, 2.2rem);
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+            margin-top: 18px;
+        }
+
+        .feature-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 20px 18px;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(255,255,255,0.18);
+        }
+
+        .feature-card h3 {
+            margin: 0 0 10px;
+            color: var(--highlight);
+            font-size: 1.05rem;
+        }
+
+        .feature-card p {
+            margin: 0;
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        .gallery-grid {
+            column-count: 3;
+            column-gap: 18px;
+            margin-top: 20px;
+        }
+
+        .gallery-item {
+            display: inline-block;
+            width: 100%;
+            margin: 0 0 18px;
+            background: rgba(255,255,255,0.02);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 10px;
+            break-inside: avoid;
+            box-shadow: none;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 12px;
+            background: rgba(0,0,0,0.2);
+            border: 1px solid rgba(255,255,255,0.06);
+            object-fit: contain;
+        }
+
+        .gallery-item:nth-child(odd) {
+            transform: translateY(16px);
+        }
+
+        @media (max-width: 760px) {
+            .page-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+            }
+
+            .content-container {
+                padding: 22px 18px;
+            }
+        }
+    </style>
 </head>
 <body>
 
-<div class="content-container">
-    <h1><u>The Social Network</u></h1>
-    
-</div>
+<div class="page-shell">
+    <header class="page-header">
+        <a class="back-link" href="../index.html">← Back to home</a>
+        <div class="header-badge">Social Media App</div>
+    </header>
 
-<div class="content-container">
-    <img style='height: 100%; width: 100%; object-fit: contain' src="../assets/TheScocialNetwork/TSN_home.png" alt="">
-    <img style='height: 100%; width: 100%; object-fit: contain' src="../assets/TheScocialNetwork/TSN_login.png" alt="">
-    <img style='height: 100%; width: 100%; object-fit: contain' src="../assets/TheScocialNetwork/TSN_profile.png" alt="">
-    <img style='height: 100%; width: 100%; object-fit: contain' src="../assets/TheScocialNetwork/TSN_emptyHome.png" alt="">
+    <main class="content-container">
+        <div class="hero">
+            <div class="hero-copy">
+                <p class="eyebrow">Campus Community</p>
+                <h1>Quad</h1>
+                <p>Quad is a social media platform designed for students to connect, share updates, and build community around campus life. It focuses on real interaction—friendships, group discussion, and quick, meaningful posting.</p>
+                <div class="meta-row">
+                    <span class="meta-pill">Flask</span>
+                    <span class="meta-pill">SQLite</span>
+                    <span class="meta-pill">Profiles</span>
+                    <span class="meta-pill">Groups</span>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <img src="../assets/quad/quadhome1.png" alt="Quad app home feed preview">
+            </div>
+        </div>
+    </main>
+
+    <div class="content-container">
+        <h2>What the app includes</h2>
+        <div class="feature-grid">
+            <div class="feature-card">
+                <h3>Personal Feed</h3>
+                <p>Users can post updates and see content from friends and groups in one centralized stream.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Friend Connections</h3>
+                <p>Search for other students, send requests, and build a social graph tied to campus life.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Group Spaces</h3>
+                <p>Sub communities let people share ideas, updates, and activities around specific groups or interests.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Notifications</h3>
+                <p>Users stay informed with activity-based alerts for likes, comments, requests, and other engagement.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Profile Pages</h3>
+                <p>Each student has a profile with their identity, social details, and activity history.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Interactivity</h3>
+                <p>Likes, comments, and replies help create a more social and dynamic experience.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="content-container">
+        <h2>Interface snapshots</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item"><img src="../assets/quad/quadlogin.png" alt="Login screen"></div>
+            <div class="gallery-item"><img src="../assets/quad/quadsignup.png" alt="Sign up screen"></div>
+            <div class="gallery-item"><img src="../assets/quad/quadhome1.png" alt="Home feed screen one"></div>
+            <div class="gallery-item"><img src="../assets/quad/quadhome2.png" alt="Home feed screen two"></div>
+            <div class="gallery-item"><img src="../assets/quad/quadhome3.png" alt="Home feed screen three"></div>
+            <div class="gallery-item"><img src="../assets/quad/quadgroups.png" alt="Groups screen"></div>
+            <div class="gallery-item"><img src="../assets/quad/quadnotifications.png" alt="Notifications screen"></div>
+            <div class="gallery-item"><img src="../assets/quad/quadprofiles.png" alt="Profile screen"></div>
+        </div>
+    </div>
 </div>
 
 </body>

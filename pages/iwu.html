@@ -5,62 +5,188 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>IWU</title>
 <style>
+    :root {
+        --bg-main: #0b0b0d;
+        --bg-panel: #15171a;
+        --bg-card: #1b1d20;
+        --border: rgba(255,255,255,0.1);
+        --text: #f5f5f5;
+        --muted: #d4d4d8;
+        --soft: #a1a1aa;
+        --highlight: #e5e7eb;
+        --shadow: 0 18px 40px rgba(0,0,0,0.35);
+    }
+
+    * {
+        box-sizing: border-box;
+    }
+
     body {
         margin: 0;
         padding: 0;
-        background-color: #222021;
-        font-family: Arial, sans-serif;
-        color: #000; /* Ensure all text is black */
+        background: radial-gradient(circle at top left, rgba(255,255,255,0.06), transparent 25%),
+                    linear-gradient(180deg, var(--bg-main) 0%, #111315 100%);
+        font-family: "Poppins", Arial, sans-serif;
+        color: var(--text);
+    }
+
+    .page-shell {
+        width: min(1100px, calc(100% - 32px));
+        margin: 0 auto;
+        padding: 40px 0 70px;
+    }
+
+    .page-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+        margin-bottom: 28px;
+    }
+
+    .back-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--muted);
+        text-decoration: none;
+        padding: 10px 14px;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        background: rgba(255,255,255,0.02);
+        transition: all 0.2s ease;
+    }
+
+    .back-link:hover {
+        color: var(--text);
+        border-color: rgba(255,255,255,0.2);
+        transform: translateY(-1px);
+    }
+
+    .header-badge {
+        padding: 10px 18px;
+        border-radius: 999px;
+        background: rgba(255,255,255,0.04);
+        border: 1px solid var(--border);
+        color: var(--highlight);
+        font-size: 0.82rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
     }
 
     .content-container {
-        width: 60%;
-        margin: 50px auto;
-        background-color: #ffffff;
-        padding: 20px;
-        border-radius: 10px;
-        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        background: linear-gradient(180deg, rgba(21,23,26,0.98), rgba(17,19,21,0.98));
+        border: 1px solid var(--border);
+        border-radius: 24px;
+        box-shadow: var(--shadow);
+        padding: 32px 28px 20px;
     }
 
-    h1 {
+    .intro {
         text-align: center;
-        color: #000; /* Black text for the main heading */
         margin-bottom: 30px;
     }
 
+    .eyebrow {
+        display: inline-block;
+        margin: 0 0 18px;
+        color: var(--soft);
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        font-size: 0.72rem;
+        font-weight: 600;
+    }
+
+    h1 {
+        margin: 0;
+        color: var(--text);
+        font-size: clamp(2.2rem, 4vw, 3.4rem);
+        line-height: 1.1;
+    }
+
+    .subtitle {
+        margin: 16px auto 0;
+        max-width: 640px;
+        color: var(--muted);
+        font-size: 1.05rem;
+        line-height: 1.7;
+    }
+
     h2 {
+        margin: 0 0 24px;
         text-align: center;
-        margin-bottom: 20px;
-        color: #000; /* Black text for subheadings */
+        color: var(--text);
+        font-size: clamp(1.7rem, 2.5vw, 2.3rem);
+    }
+
+    .course-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 18px;
     }
 
     .course {
-        margin: 15px 0;
-        padding: 15px;
-        border: 1px solid #ddd;
-        border-radius: 5px;
-        transition: all 0.3s ease;
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 18px 18px 14px;
+        transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
     }
 
     .course:hover {
-        background-color: #f9f9f9;
-        border-color: #000; /* Highlight border on hover with black color */
+        transform: translateY(-3px);
+        border-color: rgba(255,255,255,0.18);
+        background: #212427;
     }
 
     .course-title {
-        font-size: 1.2em;
-        font-weight: bold;
-        color: #000; /* Black text for course titles */
+        width: 100%;
+        border: 0;
+        background: transparent;
+        color: var(--text);
+        text-align: left;
+        font-size: 1.08rem;
+        font-weight: 600;
+        line-height: 1.5;
         cursor: pointer;
-        margin: 0;
+        padding: 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+    }
+
+    .course-title::after {
+        content: "+";
+        font-size: 1.4rem;
+        color: var(--soft);
+    }
+
+    .course.open .course-title::after {
+        content: "−";
     }
 
     .course-description {
-        margin-top: 10px;
-        font-size: 0.95em;
-        line-height: 1.5;
-        color: #000; /* Black text for descriptions */
-        display: none; /* Hidden by default */
+        margin: 14px 0 0;
+        font-size: 0.95rem;
+        line-height: 1.7;
+        color: var(--muted);
+        display: none;
+    }
+
+    .course.open .course-description {
+        display: block;
+    }
+
+    @media (max-width: 700px) {
+        .page-header {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .content-container {
+            padding: 26px 18px 16px;
+        }
     }
 </style>
 <script>
@@ -72,97 +198,133 @@
 </head>
 <body>
 
-<div class="content-container">
-    <h1 class="main-heading">Illinois Wesleyan University</h1>
+<div class="page-shell">
+    <header class="page-header">
+        <a class="back-link" href="../index.html">← Back to home</a>
+        <div class="header-badge">Illinois Wesleyan University</div>
+    </header>
+
+    <main class="content-container">
+        <div class="intro">
+            <p class="eyebrow">Computer Science</p>
+            <h1>Illinois Wesleyan University</h1>
+            <p class="subtitle">A foundation in theory, systems, and problem solving—built for understanding how software, hardware, and data work together.</p>
+        </div>
+
+        <section>
+            <h2>Courses in Computer Science</h2>
+
+            <div class="course-grid">
+                <div class="course">
+                    <button class="course-title" type="button" onclick="toggleDescription('cs1')">Computer Science I &amp; II</button>
+                    <p class="course-description" id="cs1">
+                        An introduction to fundamental programming concepts, including data structures, algorithms, and object-oriented programming.
+                    </p>
+                </div>
+
+                <div class="course">
+                    <button class="course-title" type="button" onclick="toggleDescription('coa')">Computational Organization-Architecture</button>
+                    <p class="course-description" id="coa">
+                        Explores the design and functionality of computer hardware, focusing on the relationship between hardware and software.
+                    </p>
+                </div>
+
+                <div class="course">
+                    <button class="course-title" type="button" onclick="toggleDescription('sd')">Software Development</button>
+                    <p class="course-description" id="sd">
+                        Focuses on software engineering principles, including development methodologies, version control, and collaborative coding.
+                    </p>
+                </div>
+
+                <div class="course">
+                    <button class="course-title" type="button" onclick="toggleDescription('pl')">Programming Languages</button>
+                    <p class="course-description" id="pl">
+                        Analyzes programming paradigms, syntax, semantics, and features of various programming languages.
+                    </p>
+                </div>
+
+                <div class="course">
+                    <button class="course-title" type="button" onclick="toggleDescription('ada')">Algorithm Design and Analysis</button>
+                    <p class="course-description" id="ada">
+                        Examines efficient algorithm development, performance analysis, and computational problem-solving techniques.
+                    </p>
+                </div>
+
+                <div class="course">
+                    <button class="course-title" type="button" onclick="toggleDescription('cn')">Computer Networking</button>
+                    <p class="course-description" id="cn">
+                        Covers the fundamentals of data communication, network protocols, and the architecture of computer networks.
+                    </p>
+                </div>
+
+                <div class="course">
+                    <button class="course-title" type="button" onclick="toggleDescription('ada2')">Applied Data Analysis</button>
+                    <p class="course-description" id="ada2">
+                        Teaches statistical techniques, data visualization, and programming tools for analyzing real-world datasets.
+                    </p>
+                </div>
+
+                <div class="course">
+                    <button class="course-title" type="button" onclick="toggleDescription('dl')">Deep Learning</button>
+                    <p class="course-description" id="dl">
+                        Introduces neural networks, training algorithms, and applications of deep learning in AI and machine learning.
+                    </p>
+                </div>
+
+                <div class="course">
+                    <button class="course-title" type="button" onclick="toggleDescription('ai')">Artificial Intelligence</button>
+                    <p class="course-description" id="ai">
+                        Explores foundational AI topics such as search algorithms, logic, planning, and decision-making systems.
+                    </p>
+                </div>
+
+                <div class="course">
+                    <button class="course-title" type="button" onclick="toggleDescription('cb')">Computational Biology</button>
+                    <p class="course-description" id="cb">
+                        Combines computer science and biology to analyze biological data, including DNA sequencing and protein interactions.
+                    </p>
+                </div>
+
+                <div class="course">
+                    <button class="course-title" type="button" onclick="toggleDescription('mc')">Models of Computing</button>
+                    <p class="course-description" id="mc">
+                        Studies computational theory, automata, Turing machines, and the limits of computation.
+                    </p>
+                </div>
+
+                <div class="course">
+                    <button class="course-title" type="button" onclick="toggleDescription('ds')">Database Systems</button>
+                    <p class="course-description" id="ds">
+                        Explores database design, query languages, and techniques for managing and retrieving structured data.
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
 </div>
 
-<div class="content-container">
-    <h2 class="sub-heading">Courses in Computer Science</h2>
+<script>
+    function toggleDescription(id) {
+        const course = document.getElementById(id).closest('.course');
+        const description = document.getElementById(id);
+        const isOpen = course.classList.contains('open');
 
-    <div class="course">
-        <p class="course-title" onclick="toggleDescription('cs1')">Computer Science I & II</p>
-        <p class="course-description" id="cs1">
-            An introduction to fundamental programming concepts, including data structures, algorithms, and object-oriented programming.
-        </p>
-    </div>
+        document.querySelectorAll('.course').forEach((item) => {
+            if (item !== course) {
+                item.classList.remove('open');
+                item.querySelector('.course-description').style.display = 'none';
+            }
+        });
 
-    <div class="course">
-        <p class="course-title" onclick="toggleDescription('coa')">Computational Organization-Architecture</p>
-        <p class="course-description" id="coa">
-            Explores the design and functionality of computer hardware, focusing on the relationship between hardware and software.
-        </p>
-    </div>
-
-    <div class="course">
-        <p class="course-title" onclick="toggleDescription('sd')">Software Development</p>
-        <p class="course-description" id="sd">
-            Focuses on software engineering principles, including development methodologies, version control, and collaborative coding.
-        </p>
-    </div>
-
-    <div class="course">
-        <p class="course-title" onclick="toggleDescription('pl')">Programming Languages</p>
-        <p class="course-description" id="pl">
-            Analyzes programming paradigms, syntax, semantics, and features of various programming languages.
-        </p>
-    </div>
-
-    <div class="course">
-        <p class="course-title" onclick="toggleDescription('ada')">Algorithm Design and Analysis</p>
-        <p class="course-description" id="ada">
-            Examines efficient algorithm development, performance analysis, and computational problem-solving techniques.
-        </p>
-    </div>
-
-    <div class="course">
-        <p class="course-title" onclick="toggleDescription('cn')">Computer Networking</p>
-        <p class="course-description" id="cn">
-            Covers the fundamentals of data communication, network protocols, and the architecture of computer networks.
-        </p>
-    </div>
-
-    <div class="course">
-        <p class="course-title" onclick="toggleDescription('ada2')">Applied Data Analysis</p>
-        <p class="course-description" id="ada2">
-            Teaches statistical techniques, data visualization, and programming tools for analyzing real-world datasets.
-        </p>
-    </div>
-
-    <div class="course">
-        <p class="course-title" onclick="toggleDescription('dl')">Deep Learning</p>
-        <p class="course-description" id="dl">
-            Introduces neural networks, training algorithms, and applications of deep learning in AI and machine learning.
-        </p>
-    </div>
-
-    <div class="course">
-        <p class="course-title" onclick="toggleDescription('ai')">Artificial Intelligence</p>
-        <p class="course-description" id="ai">
-            Explores foundational AI topics such as search algorithms, logic, planning, and decision-making systems.
-        </p>
-    </div>
-
-    <div class="course">
-        <p class="course-title" onclick="toggleDescription('cb')">Computational Biology</p>
-        <p class="course-description" id="cb">
-            Combines computer science and biology to analyze biological data, including DNA sequencing and protein interactions.
-        </p>
-    </div>
-
-    <div class="course">
-        <p class="course-title" onclick="toggleDescription('mc')">Models of Computing</p>
-        <p class="course-description" id="mc">
-            Studies computational theory, automata, Turing machines, and the limits of computation.
-        </p>
-    </div>
-
-    <div class="course">
-        <p class="course-title" onclick="toggleDescription('ds')">Database Systems</p>
-        <p class="course-description" id="ds">
-            Explores database design, query languages, and techniques for managing and retrieving structured data.
-        </p>
-    </div>
-</div>
+        if (isOpen) {
+            course.classList.remove('open');
+            description.style.display = 'none';
+        } else {
+            course.classList.add('open');
+            description.style.display = 'block';
+        }
+    }
+</script>
 
 </body>
 </html>

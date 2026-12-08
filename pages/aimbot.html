@@ -5,58 +5,150 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Player Detection System</title>
     <style>
+        :root {
+            --bg-main: #0b0b0d;
+            --bg-panel: #15171a;
+            --bg-card: #1b1d20;
+            --border: rgba(255,255,255,0.1);
+            --text: #f5f5f5;
+            --muted: #d4d4d8;
+            --soft: #a1a1aa;
+            --highlight: #e5e7eb;
+            --shadow: 0 18px 40px rgba(0,0,0,0.35);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
         body {
             margin: 0;
             padding: 0;
-            background-color: #222021; /* Gray background color */
-            font-family: Arial, sans-serif; /* Font style */
+            background: radial-gradient(circle at top left, rgba(255,255,255,0.06), transparent 25%),
+                        linear-gradient(180deg, var(--bg-main) 0%, #111315 100%);
+            font-family: "Poppins", Arial, sans-serif;
+            color: var(--text);
         }
 
-        .content-container {
-            width: 60%; /* Width of the content area */
-            margin: 50px auto; /* Center the content horizontally */
-            background-color: #ffffff; /* White background color */
-            padding: 20px; /* Padding around the content */
-            border-radius: 10px; /* Rounded corners */
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); /* Box shadow for depth */
+        .page-shell {
+            width: min(1100px, calc(100% - 32px));
+            margin: 0 auto;
+            padding: 40px 0 70px;
         }
 
+        .page-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--muted);
+            text-decoration: none;
+            padding: 10px 14px;
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            background: rgba(255,255,255,0.02);
+            transition: all 0.2s ease;
+        }
+
+        .back-link:hover {
+            color: var(--text);
+            border-color: rgba(255,255,255,0.2);
+            transform: translateY(-1px);
+        }
+
+        .header-badge {
+            padding: 10px 18px;
+            border-radius: 999px;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid var(--border);
+            color: var(--highlight);
+            font-size: 0.82rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .content-container,
         .table-container {
-            width: 80%; /* Full width of the content container */
-            margin: 50px auto; /* Center the content horizontally */
-            background-color: #ffffff; /* White background color */
-            padding: 20px; /* Padding around the content */
-            border-radius: 10px; /* Rounded corners */
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); /* Box shadow for depth */
-            text-align: center; /* Center the image */
+            background: linear-gradient(180deg, rgba(21,23,26,0.98), rgba(17,19,21,0.98));
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            box-shadow: var(--shadow);
+            padding: 28px 26px;
+            margin: 26px 0;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            margin: 0 0 12px;
+            color: var(--soft);
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            font-size: 0.72rem;
+            font-weight: 600;
         }
 
         h1 {
-            text-align: center; /* Center align the heading */
+            margin: 0;
+            text-align: center;
+            color: var(--text);
+            font-size: clamp(2.2rem, 4vw, 3.2rem);
+            line-height: 1.1;
         }
 
         h2 {
-            text-align: justify;
+            text-align: left;
+            margin: 0 0 18px;
+            color: var(--text);
+            font-size: clamp(1.45rem, 2vw, 2rem);
+        }
+
+        h3 {
+            margin: 22px 0 10px;
+            color: var(--highlight);
+            font-size: 1.06rem;
+        }
+
+        p, li {
+            color: var(--muted);
+            line-height: 1.8;
         }
 
         p {
-            text-align: justify; /* Justify align the paragraphs */
+            margin: 0 0 16px;
+        }
+
+        ul {
+            padding-left: 20px;
+            margin: 0 0 18px;
         }
 
         video.center {
             display: block;
-            max-width: 100%; /* Video scales with container */
-            height: auto; /* Maintain aspect ratio */
-            margin-left: auto;
-            margin-right: auto;
+            width: min(100%, 920px);
+            height: auto;
+            margin: 0 auto;
+            border-radius: 18px;
+            border: 1px solid var(--border);
+            background: rgba(0,0,0,0.25);
         }
 
-        /* Button styling */
         .button-container {
             display: flex;
             justify-content: center;
             align-items: center;
-            margin-top: 20px;
+            margin: 18px 0 12px;
         }
 
         .button-container a {
@@ -64,147 +156,120 @@
         }
 
         .button-container button {
-            padding: 12px 24px;
-            background-color: #24292e;
-            color: #fff;
+            padding: 14px 22px;
+            background: linear-gradient(135deg, #f5f5f5, #d4d4d8);
+            color: #111111;
             font-size: 16px;
-            font-weight: bold;
+            font-weight: 700;
             border: none;
-            border-radius: 8px;
+            border-radius: 999px;
             cursor: pointer;
-            transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
-            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 0 16px 28px rgba(255,255,255,0.12);
         }
 
         .button-container button:hover {
-            background-color: #0366d6; /* Changes background color on hover */
-            color: #fff; /* Keeps the text white */
-            transform: translateY(-3px);
-            box-shadow: 0px 8px 15px rgba(0, 0, 0, 0.2);
+            transform: translateY(-2px);
+            box-shadow: 0 18px 30px rgba(255,255,255,0.18);
         }
 
-        .button-container button:active {
-            background-color: #0053ba; /* Darker blue when button is clicked */
-            transform: translateY(0);
-            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
-        }
-
-        /* Responsive image styling */
         .responsive-table-image {
-            width: 100%; /* Ensures the image always fits the content container */
-            height: auto; /* Maintain aspect ratio */
-            max-width: 100%; /* Ensure the image doesn't overflow the container */
+            width: 100%;
+            height: auto;
             display: block;
             margin: 0 auto;
+            border-radius: 16px;
+            border: 1px solid var(--border);
         }
 
-        @media (max-width: 600px) {
-            .content-container {
-                width: 90%; /* Adjust content container width for smaller screens */
+        .table-container h2 {
+            text-align: center;
+            margin-bottom: 18px;
+        }
+
+        @media (max-width: 700px) {
+            .page-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .content-container,
+            .table-container {
+                padding: 20px 18px;
             }
         }
     </style>
 </head>
 <body>
 
-<!-- Video Section -->
-<div class="content-container">
-    <video class="center" autoplay loop muted playsinline controls>
-        <source src="../assets/aimbot_demo.mp4" type="video/mp4">
-        Your browser does not support the video tag.
-    </video>
-</div>
+<body>
 
-<!-- Button Section -->
-<div class="button-container">
-    <a href="https://github.com/kyle-pish/Counter-Strike-Aimbot" target="_blank">
-        <button>View Full Project</button>
-    </a>
-</div>
+<div class="page-shell">
+    <header class="page-header">
+        <a class="back-link" href="../index.html">← Back to home</a>
+        <div class="header-badge">Player Detection</div>
+    </header>
 
-<!-- Text Content Section -->
-<div class="content-container">
-    <h1><u>Neural Network Based Player Detection System</u></h1>
-    
-    <p>You may be wondering what this is, and why I made it. Well, it's exactly what it sounds like, 
-        a Neural Network-based player detection system for the video game Counter-Strike. It's like an aimbot,
-        but <i>technically</i> it's not since it doesn't directly interact with the game in any way. In short, 
-        what this does is recognize players on the screen and classify them as either a player on the T or CT team.
-        Why did I make this? In the spring of 2024, during my junior year of college, I was taking a computer science 
-        class called Deep Learning, which was all about neural networks and the cool things they can do. As part of the
-        course, we had to develop a project of our choice involving neural networks to present on the final day, so as
-        a person who loves video games and computer science, I decided to merge them into one project!</p>
+    <main class="content-container">
+        <div class="hero">
+            <p class="eyebrow">Neural Network Project</p>
+            <h1>Counter-Strike Player Detection System</h1>
+        </div>
 
-    <h2>Quick Overview</h2>
-    <ul>
-        <li>Neural network system to detect and classify players in a rendered 3D environment using Python, PyTorch, and YOLOv5.</li>
-        <li>Two neural network models were used: YOLOv5 and a custom model.</li>
-        <li>Implemented a custom model using Python’s Keras library consisting of 14 layers and over 3,000,000 parameters.</li>
-        <li>Created a custom dataset of nearly 4,000 data samples for efficient model training.</li>
-    </ul>
-    
-    <h3>Technical Approach</h3>
-    <p>
-      The project involved multiple stages, including dataset creation, model building, and evaluation. 
-      Key tools and libraries used in this project include:
-      <ul>
-        <li><strong>RoboFlow</strong>: Used for dataset management and augmentation.</li>
-        <li><strong>OpenCV</strong>: A library for image processing tasks such as reading image files, resizing, and drawing bounding boxes.</li>
-        <li><strong>YOLOv5</strong>: A pre-trained object detection model known for its speed and accuracy, ideal for real-time applications.</li>
-        <li><strong>TensorFlow</strong>: The core framework used to build and train the custom model.</li>
-      </ul>
-    </p>
-  
-    <h3>Dataset Information</h3>
-    <p>
-      I created a custom dataset of nearly 4,000 images of Counter-Strike players. This dataset was 
-      annotated using LabelImg and processed through RoboFlow, which provided essential data augmentation 
-      like resizing and recoloring. The data was split into training, validation, and test sets for 
-      efficient model training.
-    </p>
-  
-    <h3>Model Architectures</h3>
-    <p>
-      <strong>Custom Model</strong>: The custom model was designed to perform both bounding box regression 
-      and object classification. It used convolutional neural networks (CNNs) to extract features from the 
-      images, followed by layers dedicated to classification (CT or T) and localization (bounding box prediction).
-    </p>
-    <p>
-      <strong>YOLOv5 Model</strong>: YOLOv5 was selected for transfer learning due to its performance in 
-      real-time object detection. With a small model size, YOLOv5s (small) was ideal for the limited 
-      computational resources available, while still providing highly competitive detection accuracy.
-    </p>
-  
-    <h3>Training and Evaluation</h3>
-    <p>
-      <strong>Custom Model</strong>: The custom model was trained over 100 epochs with various pre-processing 
-      techniques to improve accuracy, including image normalization and bounding box scaling.
-    </p>
-    <p>
-      <strong>YOLOv5 Model</strong>: YOLOv5 was fine-tuned with transfer learning, where I leveraged a pre-trained 
-      model to adapt it to the Counter-Strike player dataset.
-    </p>
-    <p>
-      During testing, both models were evaluated using standard metrics like classification accuracy and Intersection 
-      over Union (IoU) to measure how closely predicted bounding boxes matched the actual player locations.
-    </p>
-  
-    <h3>Results</h3>
-    <p>
-      <strong>Custom Model</strong>: While the custom model performed well on training data, its accuracy on test data 
-      was limited. It struggled to detect players outside the center of the screen or partially visible players, 
-      likely due to the simplicity of the architecture and possible bias in the training data.
-    </p>
-    <p>
-      <strong>YOLOv5 Model</strong>: The YOLOv5 model significantly outperformed the custom model in both classification 
-      and localization. It achieved high accuracy in differentiating CT and T players but struggled with some false positives, 
-      misclassifying random objects as players.
-    </p>
-</div>
+        <video class="center" autoplay loop muted playsinline controls>
+            <source src="../assets/aimbot_demo.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
 
-<div class="table-container">
-  <h2><center>Custom Model Architecture</center></h2>
-  <img src="../assets/nnab_table.png" alt="Custom Model Architecture" class="responsive-table-image">
+        <div class="button-container">
+            <a href="https://github.com/kyle-pish/Counter-Strike-Aimbot" target="_blank" rel="noreferrer">
+                <button>View Full Project</button>
+            </a>
+        </div>
+    </main>
+
+    <div class="content-container">
+        <p>You may be wondering what this is, and why I made it. Well, it's exactly what it sounds like, a neural network-based player detection system for the video game Counter-Strike. It's like an aimbot, but technically it's not since it doesn't directly interact with the game in any way. In short, what this does is recognize players on the screen and classify them as either a player on the T or CT team.</p>
+        <p>Why did I make this? In the spring of 2024, during my junior year of college, I was taking a computer science class called Deep Learning. As part of the course, we had to develop a project of our choice involving neural networks, so I decided to merge my interest in video games with computer science.</p>
+
+        <h2>Quick Overview</h2>
+        <ul>
+            <li>Neural network system to detect and classify players in a rendered 3D environment using Python, PyTorch, and YOLOv5.</li>
+            <li>Two neural network models were used: YOLOv5 and a custom model.</li>
+            <li>Implemented a custom model using Python’s Keras library consisting of 14 layers and over 3,000,000 parameters.</li>
+            <li>Created a custom dataset of nearly 4,000 data samples for efficient model training.</li>
+        </ul>
+
+        <h3>Technical Approach</h3>
+        <p>The project involved multiple stages, including dataset creation, model building, and evaluation. Key tools and libraries used in this project include:</p>
+        <ul>
+            <li><strong>RoboFlow</strong>: Used for dataset management and augmentation.</li>
+            <li><strong>OpenCV</strong>: A library for image processing tasks such as reading image files, resizing, and drawing bounding boxes.</li>
+            <li><strong>YOLOv5</strong>: A pre-trained object detection model known for its speed and accuracy, ideal for real-time applications.</li>
+            <li><strong>TensorFlow</strong>: The core framework used to build and train the custom model.</li>
+        </ul>
+
+        <h3>Dataset Information</h3>
+        <p>I created a custom dataset of nearly 4,000 images of Counter-Strike players. This dataset was annotated using LabelImg and processed through RoboFlow, which provided essential data augmentation like resizing and recoloring. The data was split into training, validation, and test sets for efficient model training.</p>
+
+        <h3>Model Architectures</h3>
+        <p><strong>Custom Model</strong>: The custom model was designed to perform both bounding box regression and object classification. It used convolutional neural networks (CNNs) to extract features from the images, followed by layers dedicated to classification (CT or T) and localization.</p>
+        <p><strong>YOLOv5 Model</strong>: YOLOv5 was selected for transfer learning due to its performance in real-time object detection. With a small model size, YOLOv5s was ideal for the limited computational resources available, while still providing highly competitive detection accuracy.</p>
+
+        <h3>Training and Evaluation</h3>
+        <p><strong>Custom Model</strong>: The custom model was trained over 100 epochs with various pre-processing techniques to improve accuracy, including image normalization and bounding box scaling.</p>
+        <p><strong>YOLOv5 Model</strong>: YOLOv5 was fine-tuned with transfer learning, where I leveraged a pre-trained model to adapt it to the Counter-Strike player dataset.</p>
+        <p>During testing, both models were evaluated using standard metrics like classification accuracy and Intersection over Union (IoU) to measure how closely predicted bounding boxes matched the actual player locations.</p>
+
+        <h3>Results</h3>
+        <p><strong>Custom Model</strong>: While the custom model performed well on training data, its accuracy on test data was limited. It struggled to detect players outside the center of the screen or partially visible players, likely due to the simplicity of the architecture and possible bias in the training data.</p>
+        <p><strong>YOLOv5 Model</strong>: The YOLOv5 model significantly outperformed the custom model in both classification and localization. It achieved high accuracy in differentiating CT and T players but struggled with some false positives, misclassifying random objects as players.</p>
+    </div>
+
+    <div class="table-container">
+        <h2>Custom Model Architecture</h2>
+        <img src="../assets/nnab_table.png" alt="Custom Model Architecture" class="responsive-table-image">
+    </div>
 </div>
 
 </body>
